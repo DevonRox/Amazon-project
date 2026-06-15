@@ -656,5 +656,36 @@ const products = [
       "apparel",
       "mens"
     ]
+  }, 
+  {
+    id: "id1",
+    image: "images/products/backpack.jpg",
+    name: "Medium-sized Black Backpack",
+    rating: {
+      stars: 4,
+      count: 2436
+    },
+    priceCents: 1500,
+    keywords: [
+      "bags",
+      "work",
+      "school",
+      "backpack"
+    ]
+  },
+  {
+    id: "id2",
+    image: "images/products/umbrella.jpg",
+    name: "Premium Green Umbrella",
+    rating: {
+      stars: 4.5,
+      count: 2936
+    },
+    priceCents: 700,
+    keywords: [
+      "umbrella",
+      "rain",
+      "storm",
+    ]
   }
 ];
