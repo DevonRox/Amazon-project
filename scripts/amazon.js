@@ -1,5 +1,5 @@
-import {cart} from '../data/cart.js';
-import {products} from '../data/products.js'
+import {cart, addToCart} from '../data/cart.js';
+import {products} from '../data/products.js';
 
 let productsHTML = '';
 
@@ -61,44 +61,20 @@ document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
 const addedTimers = {};
 
-document.querySelectorAll('.js-add-to-cart').forEach((button) => {
-  button.addEventListener('click', () => {
+function updateCartQuantity(productId) {
+  let cartQuantity = 0;
 
-    const {productId} = button.dataset;
+  cart.forEach((cartItem) => {
+    cartQuantity += cartItem.quantity;
+  });
 
-    const dropDownValue = document.querySelector(`.js-quantity-selector-${productId}`)
+  document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
 
-    const quantity = Number(dropDownValue.value)
+  const addedText = document.querySelector(`.js-added-cart-${productId}`);
 
-    let matchingItem;
+  addedText.classList.add('added-to-cart2');
 
-    cart.forEach((item) => {
-      if (productId=== item.productId) {
-        matchingItem = item;
-      }
-    });
-
-    if (matchingItem) {
-      matchingItem.quantity += quantity || 1;
-    } else {
-      cart.push({
-      productId,
-      quantity: quantity || 1
-    })
-    }
-    let cartQuantity = 0;
-
-    cart.forEach((item) => {
-      cartQuantity += item.quantity;
-    });
-
-    document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
-
-    const addedText = document.querySelector(`.js-added-cart-${productId}`);
-
-    addedText.classList.add('added-to-cart2');
-
-    // Clear existing timeout for this product if any
+  // Clear existing timeout for this product if any
     if (addedTimers[productId]) {
       clearTimeout(addedTimers[productId]);
     }
@@ -108,6 +84,16 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
       addedText.classList.remove('added-to-cart2');
       delete addedTimers[productId];
     }, 2000);
+}
+
+document.querySelectorAll('.js-add-to-cart').forEach((button) => {
+  button.addEventListener('click', () => {
+
+    const {productId} = button.dataset;
+
+    addToCart(productId);
+
+    updateCartQuantity(productId);
 
   });
 })
