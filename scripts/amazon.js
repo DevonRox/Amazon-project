@@ -1,3 +1,5 @@
+import {cart} from '../data/cart.js';
+
 let productsHTML = '';
 
 products.forEach((product) => {
@@ -41,7 +43,7 @@ products.forEach((product) => {
 
         <div class="product-spacer"></div>
 
-        <div class="added-to-cart">
+        <div class="added-to-cart js-added-cart-${product.id}">
           <img src="images/icons/checkmark.png">
           Added
         </div>
@@ -56,14 +58,16 @@ products.forEach((product) => {
 
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
+const addedTimers = {};
+
 document.querySelectorAll('.js-add-to-cart').forEach((button) => {
   button.addEventListener('click', () => {
 
-    const productId = button.dataset.productId;
+    const {productId} = button.dataset;
 
     const dropDownValue = document.querySelector(`.js-quantity-selector-${productId}`)
 
-    const selectValue = Number(dropDownValue.value)
+    const quantity = Number(dropDownValue.value)
 
     let matchingItem;
 
@@ -74,11 +78,11 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
     });
 
     if (matchingItem) {
-      matchingItem.quantity += selectValue || 1;
+      matchingItem.quantity += quantity || 1;
     } else {
       cart.push({
-      productId: productId,
-      quantity: selectValue || 1
+      productId,
+      quantity: quantity || 1
     })
     }
     let cartQuantity = 0;
@@ -88,5 +92,21 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
     });
 
     document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+
+    const addedText = document.querySelector(`.js-added-cart-${productId}`);
+
+    addedText.classList.add('added-to-cart2');
+
+    // Clear existing timeout for this product if any
+    if (addedTimers[productId]) {
+      clearTimeout(addedTimers[productId]);
+    }
+
+    // Set new timeout for this product
+    addedTimers[productId] = setTimeout(() => {
+      addedText.classList.remove('added-to-cart2');
+      delete addedTimers[productId];
+    }, 2000);
+
   });
 })
