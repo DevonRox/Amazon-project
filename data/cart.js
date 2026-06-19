@@ -82,7 +82,7 @@ export function updateQuantity(productId, newQuantity) {
 
   document.querySelector(`.js-quantity-label-${productId}`).innerHTML = matchingItem.quantity
 
-  calculateCartQuantity();
+  
 }
 
 export function updateDeliveryOption(productId, deliveryOptionId) {

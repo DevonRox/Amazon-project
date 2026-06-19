@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+  <head></head>
+  <body>
+    <script type="module">
+      import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
+      import {isWeekend} from './15f.js';
+
+      const dateString = dayjs().add(5, 'day').format('MMMM D');
+      console.log(dateString);
+
+      const oneMonthLater = dayjs().add(1, 'month').format('MMMM D');
+      console.log(oneMonthLater);
+
+      const oneMonthBefore = dayjs().subtract(1, 'month').format('MMMM D');
+      console.log(oneMonthBefore);
+
+      const today = dayjs().format('dddd')
+      console.log(today);
+
+      console.log(dayjs().add(3, 'days').format('dddd MMMM D'))
+      console.log(isWeekend(dayjs().add(3, 'days')))
+
+      
+    </script>
+  </body>
+</html>
