@@ -1,4 +1,9 @@
-export let cart = JSON.parse(localStorage.getItem('cart'));
+export let cart;
+
+loadFromStorage();
+
+export function loadFromStorage() {
+  cart = JSON.parse(localStorage.getItem('cart'));
 
 if (!cart) {
   cart = [{
@@ -11,18 +16,21 @@ if (!cart) {
   deliveryOptionId: '2'
 }];
 }
+}
 
 function saveToStorage() {
   localStorage.setItem('cart', JSON.stringify(cart))
 }
+export function getSelectedQuantity(productId) {
+const dropDownValue = document.querySelector(`.js-quantity-selector-${productId}`)
 
-export function addToCart(productId) {
+const quantity = Number(dropDownValue.value)
+
+return quantity
+}
+
+export function addToCart(productId, quantity = 1) {
   let matchingItem;
-
-  const dropDownValue = document.querySelector(`.js-quantity-selector-${productId}`)
-
-  const quantity = Number(dropDownValue.value)
-
 
     cart.forEach((cartItem) => {
       if (productId=== cartItem.productId) {
@@ -31,11 +39,11 @@ export function addToCart(productId) {
     });
 
     if (matchingItem) {
-      matchingItem.quantity += quantity || 1;
+      matchingItem.quantity += quantity;
     } else {
       cart.push({
       productId,
-      quantity: quantity || 1,
+      quantity,
       deliveryOptionId: '1'
     })
     }
