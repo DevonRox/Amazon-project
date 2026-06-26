@@ -4,6 +4,7 @@ import {getDeliveryOption} from '../../data/deliveryOptions.js'
 import {formatCurrency} from '../utils/money.js'
 import {addOrder} from '../../data/orders.js'
 
+
 export function renderPaymentSummary() {
   let productPriceCents = 0;
   let shippingPriceCents = 0;
@@ -76,13 +77,16 @@ export function renderPaymentSummary() {
       });
 
     const order = await response.json()
+    console.log(order);
+    // console.log(order.id);
+    // console.log(order.products[0].productId);
     addOrder(order);
 
     } catch (error) {
       console.log('Unexpected error. Try again later')
     }
     
-    window.location.href = 'orders.html';
+     window.location.href = 'orders.html';
   });
 
 }
